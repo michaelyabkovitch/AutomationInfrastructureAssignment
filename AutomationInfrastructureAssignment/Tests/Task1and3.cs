@@ -62,7 +62,7 @@ namespace AutomationInfrastructureAssignment.Tests
             string text = _Actions.GetDebuggingFeaturesText(_driver);
             string CleanUiText = Helpers.CleanUiText(text);
             int UiCount = Helpers.CountUniqueWords(CleanUiText);
-            
+
 
 
             //API
@@ -86,12 +86,12 @@ namespace AutomationInfrastructureAssignment.Tests
             {
                 Assert.That(UiCount, Is.EqualTo(ApiCount));
                 TestReporter.Pass($"UiCount({UiCount}) is equal to ApiCount({ApiCount})");
-                
+
             }
             catch (AssertionException ex)
             {
                 TestReporter.Fail($"UiCount({UiCount}) is NOT equal to ApiCount({ApiCount})");
-                Assert.Fail(ex.Message); 
+                Assert.Fail(ex.Message);
             }
 
 
@@ -110,13 +110,22 @@ namespace AutomationInfrastructureAssignment.Tests
 
             try
             {
-                wait.Until(ExpectedConditions.ElementIsVisible(By.ClassName("skin-theme-clientpref-night")));
+                wait.Until(d => d.FindElement(By.TagName("html"))
+                        .GetAttribute("class")
+                        .Contains("skin-theme-clientpref-night"));
+
                 TestReporter.Pass("Found the correct class that represents the change to drak mode");
 
             }
             catch (NoSuchElementException ex)
             {
                 TestReporter.Fail("Web page didn't change to Dark mode ");
+                Assert.Fail("Web page didn't change to Dark mode ");
+
+            }
+            catch (WebDriverTimeoutException cx)
+            {
+                TestReporter.Fail(cx.Message);
                 Assert.Fail("Web page didn't change to Dark mode ");
 
             }

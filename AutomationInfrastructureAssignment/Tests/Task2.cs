@@ -13,8 +13,7 @@ namespace AutomationInfrastructureAssignment.Tests
     public class Task2
     {
         IWebDriver _driver = null;
-        WebDriverWait wait = null;
-        UIElements _UiElements;
+        WebDriverWait _wait = null;
         UIActions _Actions = new UIActions();
         ChromeOptions options = new ChromeOptions();
 
@@ -35,8 +34,8 @@ namespace AutomationInfrastructureAssignment.Tests
         {
             options.AddArgument("--start-maximized");
             _driver = new ChromeDriver(options);
-            wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
-            _UiElements = new UIElements();
+            _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
+
 
             string testName = TestContext.CurrentContext.Test.Name;
 
@@ -51,13 +50,13 @@ namespace AutomationInfrastructureAssignment.Tests
         {
             Task2Helper task2Helper = new Task2Helper();
             _Actions.GoToWebSite(_driver);
-            if (task2Helper.CheckIfTableOpen(_driver))
+            task2Helper.CheckIfTableOpen(_driver, _wait);
+
+            if (!task2Helper.CheckForTextLinks(_driver, TestReporter))
             {
-                if(!task2Helper.CheckForTextLinks(_driver, TestReporter))
-                {
-                    Assert.Fail();
-                }
+                Assert.Fail();
             }
+
 
         }
         [OneTimeTearDown]
